@@ -92,8 +92,6 @@ assert.strictEqual(list.remove('Grace'), true);
 assert.deepStrictEqual(list.toArray(), ['Ada', 'Linus']);
 ```
 
-Run the linked list tests with `node linked_list.test.js`.
-
 ### Breadth-First Search
 
 The `breadth_first_search.js` file traverses a directed graph from a starting node, visiting reachable nodes in layers by their distance from the start. It uses an adjacency-list object with string node labels and arrays of neighbors. The start node and every referenced neighbor must exist in the graph; malformed graphs and invalid labels are rejected. Breadth-first search is useful for exploring reachability and for finding shortest paths in unweighted graphs (path reconstruction requires recording predecessors).
@@ -111,7 +109,7 @@ Run the tests with `node breadth_first_search.test.js`.
 
 ### Depth-First Search
 
-The `depth_first_search.js` file traverses a directed graph from a starting node, following each branch as far as possible before backtracking. It uses an adjacency-list object with string node labels and arrays of neighbors, and rejects malformed graphs, invalid labels, and start nodes that do not exist. Depth-first search is useful for reachability checks and exploring structure; it also forms the basis of cycle detection and topological sorting. Unlike breadth-first search, it does not find shortest paths in an unweighted graph.
+The `depth_first_search.js` file traverses a directed graph from a starting node, following each branch as far as possible before backtracking. It uses an adjacency-list object with string node labels and arrays of neighbors, and rejects malformed graphs, invalid labels, and start nodes that do not exist. Depth-first search is useful for reachability and exploring structure; it also forms the basis of cycle detection and topological sorting. Unlike breadth-first search, it does not find shortest paths in an unweighted graph.
 
 Time complexity is **O(V + E)** and extra space complexity is **O(V)**, where `V` is the number of nodes and `E` is the number of edges.
 
@@ -153,5 +151,20 @@ dijkstra({ A: { B: 4, C: 1 }, B: { D: 1 }, C: { B: 2, D: 5 }, D: {} }, 'A');
 ```
 
 Run the tests with `node dijkstra.test.js`.
+
+### Bellman-Ford Shortest-Path Algorithm
+
+The `bellman_ford.js` file computes shortest distances from a source in a directed, weighted graph, including graphs with negative edge weights. It is useful when negative edges are possible and you need to detect a negative-weight cycle reachable from the source; such a cycle makes finite shortest distances undefined, so the function throws a `RangeError`. Unreachable nodes are returned with distance `Infinity`. The function validates the graph structure, source node, neighbor references, and finite numeric weights, and does not modify the input graph.
+
+Time complexity is **O(VE)** and space complexity is **O(V)**, where `V` is the number of nodes and `E` is the number of edges.
+
+```js
+const bellmanFord = require('./bellman_ford');
+
+bellmanFord({ A: { B: 4, C: 5 }, B: { C: -2 }, C: {} }, 'A');
+// { A: 0, B: 4, C: 2 }
+```
+
+Run the tests with `node bellman_ford.test.js`.
 
 ### Liskov Substitution Principle

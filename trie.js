@@ -68,6 +68,7 @@ class Trie {
 
   startsWith(prefix) {
     this._requireString(prefix, 'prefix');
+    if (prefix === '') return this._size > 0;
     return this._findNode(prefix) !== undefined;
   }
 

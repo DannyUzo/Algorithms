@@ -5,6 +5,7 @@ const words = new Trie();
 assert.strictEqual(words.size, 0);
 assert.strictEqual(words.search('apple'), false);
 assert.strictEqual(words.startsWith('app'), false);
+assert.strictEqual(words.startsWith(''), false);
 
 assert.strictEqual(words.insert('apple'), true);
 assert.strictEqual(words.insert('app'), true);
@@ -25,6 +26,7 @@ assert.strictEqual(words.delete('app'), false);
 assert.strictEqual(words.delete('apple'), true);
 assert.strictEqual(words.startsWith('app'), false);
 assert.strictEqual(words.size, 0);
+assert.strictEqual(words.startsWith(''), false);
 
 // The empty string is a valid word and prefix; code points support emoji.
 assert.strictEqual(words.insert(''), true);
